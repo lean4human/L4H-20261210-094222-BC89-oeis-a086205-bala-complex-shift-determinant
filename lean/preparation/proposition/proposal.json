@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define the OEIS A086205 sequence for nonnegative integers by\n\n$$\na(n)=\\det\\!\\left[\\binom{i^2}{j}\\right]_{1\\le i,j\\le n}.\n$$",
+      "id": "unshifted-sequence",
+      "lean_fragment": "balaA086205ShiftedDet n 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both row and column indices run from $1$ to $n$.",
+      "id": "one-based-indices",
+      "lean_fragment": "  Matrix.det (Matrix.of fun i j : Fin n =>\n    Ring.choose (((i.val + 1 : ℕ) : ℂ) ^ 2 + z) (j.val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $w\\in\\mathbb{C}$ and $k\\in\\mathbb{Z}_{\\ge 0}$, use the generalized binomial coefficient\n\n$$\n\\binom{w}{k}=\\frac{\\prod_{r=0}^{k-1}(w-r)}{k!}.\n$$",
+      "id": "generalized-binomial",
+      "lean_fragment": "Ring.choose (((i.val + 1 : ℕ) : ℂ) ^ 2 + z) (j.val + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty product and the determinant of the empty matrix are both $1$.",
+      "id": "empty-conventions",
+      "lean_fragment": "  Matrix.det (Matrix.of fun i j : Fin n =>\n    Ring.choose (((i.val + 1 : ℕ) : ℂ) ^ 2 + z) (j.val + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bala’s conjecture asserts that a common complex shift of the upper binomial arguments leaves the determinant unchanged. Precisely,\n\n$$\n\\forall n\\in\\mathbb{Z}_{\\ge 0}\\ \\forall z\\in\\mathbb{C},\\qquad\n\\det\\!\\left[\\binom{i^2+z}{j}\\right]_{1\\le i,j\\le n}=a(n).\n$$",
+      "id": "universal-shift",
+      "lean_fragment": "∀ (n : ℕ) (z : ℂ), balaA086205ShiftedDet n z = balaA086205ShiftedDet n 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0199697d0ed01b2e141c9e1f95bc3ae7417feb0b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the full invariance claim over every natural size and every complex shift, with the unshifted sequence represented by evaluation at zero.",
+      "credit": "Peter Bala posed the conjecture in the February 19, 2023 FORMULA block of OEIS A086205. The later refutation is recorded in the separately cited TrureTuring declaration.",
+      "motivation": "OEIS A086205 is defined by a determinant of binomial coefficients. Bala asked whether translating every upper argument by the same complex number preserves that determinant.",
+      "statement": "Define the OEIS A086205 sequence for nonnegative integers by\n\n$$\na(n)=\\det\\!\\left[\\binom{i^2}{j}\\right]_{1\\le i,j\\le n}.\n$$\n\nBala’s conjecture asserts that a common complex shift of the upper binomial arguments leaves the determinant unchanged. Precisely,\n\n$$\n\\forall n\\in\\mathbb{Z}_{\\ge 0}\\ \\forall z\\in\\mathbb{C},\\qquad\n\\det\\!\\left[\\binom{i^2+z}{j}\\right]_{1\\le i,j\\le n}=a(n).\n$$",
+      "title": "Bala’s complex-shift determinant conjecture for OEIS A086205"
+    },
+    "zh": {
+      "contribution": "Lean 目标对所有自然数阶数和所有复数平移量表述完整的不变性猜想，以平移量为零的行列式表示原数列项。",
+      "credit": "Peter Bala 在 OEIS A086205 的 FORMULA 栏于 2023 年 2 月 19 日提出猜想。另引固定的 TrureTuring 声明记载后续否证。",
+      "motivation": "OEIS A086205 由二项式系数矩阵的行列式定义。Bala 问所有上参数同时加上同一复数时，行列式是否保持不变。",
+      "statement": "对每个非负整数，按下式定义 OEIS A086205 数列。\n\n$$\na(n)=\\det\\!\\left[\\binom{i^2}{j}\\right]_{1\\le i,j\\le n}.\n$$\n\nBala 猜想，对二项式系数的所有上参数加上同一个复数，行列式的值保持不变。\n\n$$\n\\forall n\\in\\mathbb{Z}_{\\ge 0}\\ \\forall z\\in\\mathbb{C},\\qquad\n\\det\\!\\left[\\binom{i^2+z}{j}\\right]_{1\\le i,j\\le n}=a(n).\n$$",
+      "title": "Bala 的 OEIS A086205 行列式复数平移猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094222-BC89-oeis-a086205-bala-complex-shift-determinant",
+  "review_scope": {
+    "boundary_cases": "The empty determinant at zero size is one for every shift. The assumption for a zero lower binomial argument fixes its value at one by the empty product convention.",
+    "correspondence": {
+      "conclusion": "The fixed positive proposition equates the shifted determinant to a(n), represented by the unshifted determinant over the complex numbers.",
+      "correspondence": "The README and the Lean target use the same matrix, domains, indexing and equality. Both translation formula lists match the frozen manuscript and the archived KaTeX results.",
+      "definitions": "The unshifted sequence value is the determinant at zero. Matrix.of uses one-based indices via Fin n, and Ring.choose implements the complex binomial with natural lower argument.",
+      "hypotheses": "The natural size and complex shift are unrestricted in their types. The row and column bounds are encoded in the index type and the shift is common to the entire matrix.",
+      "reviewer": "site-review-W985lIjm07CorDheYD8iKrxXm-C9IzDtP4CBBVqTsXM",
+      "scope": "The target covers Bala’s complete 2023 complex-shift conjecture. The tableau-count conjecture in Meeussen’s 2017 COMMENTS entry is a separate question.",
+      "source_statement": "The frozen README identifies A086205 and states Bala’s universal complex-shift invariance conjecture, as in the dated OEIS FORMULA block."
+    },
+    "dependencies": "Target.lean imports Mathlib for Matrix.det, Fin, the complex field and Ring.choose. The fixed TrureTuring result is a dependency of the separate Solution.lean.",
+    "domains": "Natural n includes zero. The common shift and upper binomial argument are complex. The lower binomial argument is natural and is at least one for actual matrix entries.",
+    "nonvacuity": "The size and shift domains contain n = 1 and z = 1, the instance recorded in the upstream refutation. The determinant has a single entry at that size.",
+    "preparer": "site-publication-0199697d0ed01b2e141c9e1f95bc3ae7417feb0b",
+    "reviewer": "site-review-W985lIjm07CorDheYD8iKrxXm-C9IzDtP4CBBVqTsXM",
+    "source_sha256": "ed3d78fec27f6893ad065d3f1651035000dcf62959737c32dcacb43d9f73f9d2",
+    "target_digest": "85c8a36c05269d5b8099de62de6af571741411d21e7c2f60aed12c259d7688d3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "FORMULA, last line of the block “From Peter Bala, Feb 19 2023”, beginning “Conjecture: a(n) = the determinant”. OFFSET gives 0,3. The second PARI line under PROG specifies the unshifted determinant and the one-based indices.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture in the February 19, 2023 contribution. At TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4, D5.S0.Certificates.BalaComplexShiftDeterminantRefutation.result refutes it by evaluating the two determinants at n = 1 and z = 1.",
+    "revision": "0199697d0ed01b2e141c9e1f95bc3ae7417feb0b",
+    "sha256": "ed3d78fec27f6893ad065d3f1651035000dcf62959737c32dcacb43d9f73f9d2"
+  },
+  "source_digest": "ed3d78fec27f6893ad065d3f1651035000dcf62959737c32dcacb43d9f73f9d2",
+  "sources": {
+    "README.md": {
+      "sha256": "ed3d78fec27f6893ad065d3f1651035000dcf62959737c32dcacb43d9f73f9d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def balaA086205ShiftedDet (n : ℕ) (z : ℂ) : ℂ :=\n  Matrix.det (Matrix.of fun i j : Fin n =>\n    Ring.choose (((i.val + 1 : ℕ) : ℂ) ^ 2 + z) (j.val + 1))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (z : ℂ), balaA086205ShiftedDet n z = balaA086205ShiftedDet n 0\n",
+    "state": "preparing",
+    "target_digest": "85c8a36c05269d5b8099de62de6af571741411d21e7c2f60aed12c259d7688d3"
+  },
+  "target_id": "proposition"
+}
