@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the index type is Fin 0, and Matrix.det takes the empty determinant to be one, agreeing with the first OEIS value.",
+      "clause": "unshifted-sequence",
+      "conclusion": "The target evaluates the same determinant at z = 0 on its right-hand side, representing a(n) in the complex numbers.",
+      "definitions": "At shift zero, the matrix entries are the complex images of the unshifted binomial coefficients with top argument i squared and lower argument j.",
+      "dependencies": "This is the target determinant specialized to zero and uses only Matrix.det, Matrix.of and Ring.choose from the imported Mathlib.",
+      "hypotheses": "OEIS specifies offset 0,3 and the PARI matrix uses one-based indices. The determinant definition applies to every nonnegative size.",
+      "nonvacuity": "At n = 1 the matrix has a single entry with row and column both one. The reference term is defined at that size.",
+      "quantifiers": "The sequence definition takes each n in the natural numbers, which is the type of n in the target and includes zero.",
+      "scope_and_credit": "The OEIS heading and second PARI program specify the original A086205 sequence. Bala uses that sequence in his 2023 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 has no indices and Fin 1 has one index whose value maps to one. The same definition handles both sizes.",
+      "clause": "one-based-indices",
+      "conclusion": "The entry in positions corresponding to i and j has upper argument i squared plus z and lower argument j throughout the determinant.",
+      "definitions": "Adding one to each finite index value yields the one-based row and column numbers. Casting the row number to complex precedes the square and shift.",
+      "dependencies": "Matrix.of builds the finite matrix from the entry function and Matrix.det takes its determinant over the complex numbers.",
+      "hypotheses": "Membership in Fin n supplies the index bounds, so the matrix is square and lives at every natural size allowed by the source.",
+      "nonvacuity": "At size one the ranges contain a row and a column, so the entry with both source indices equal to one occurs.",
+      "quantifiers": "For each n the row and column range is one through n. The function is indexed independently by two elements of Fin n.",
+      "scope_and_credit": "The one-based convention is fixed by the second PARI line in the OEIS entry and used for Bala’s complex-shift matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-product convention gives choose w 0 equal to one. Every actual matrix column uses a positive lower argument j.",
+      "clause": "generalized-binomial",
+      "conclusion": "Each entry uses the same polynomial binomial coefficient for arbitrary complex upper argument and agrees with the integer coefficient at shift zero.",
+      "definitions": "Ring.choose over the complex numbers implements the falling product from r = 0 to k minus one divided by the factorial of k.",
+      "dependencies": "The correspondence relies on the generalized binomial operation Ring.choose on the complex field supplied through Mathlib.",
+      "hypotheses": "The lower argument is natural and its factorial is nonzero over the complex numbers. There is no integrality constraint on the upper argument.",
+      "nonvacuity": "For k = 1 the entry expression is defined for every complex w, including the case obtained at n = 1.",
+      "quantifiers": "The displayed binomial definition takes complex w and natural k. Each matrix entry specializes it to the complex shifted square and natural j.",
+      "scope_and_credit": "The README makes explicit the generalized binomial convention needed by Bala’s use of an arbitrary complex upper shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the generalized binomial coefficient is one. The target addresses this through Ring.choose, while the matrix indexing uses positive j.",
+      "clause": "empty-conventions",
+      "conclusion": "The determinant at size zero equals one at every shift, so both sides of the target equality agree there.",
+      "definitions": "The product on the empty index range and Matrix.det on the empty matrix each give the multiplicative identity.",
+      "dependencies": "Mathlib supplies the empty determinant convention and the generalized binomial definition with its empty-product value.",
+      "hypotheses": "The offset permits size zero, and the target uses all natural sizes. The matrix construction naturally has no entries at zero.",
+      "nonvacuity": "The natural-size domain also contains one, and its determinant is a genuine one-entry case. The zero case still evaluates at every complex shift.",
+      "quantifiers": "The empty-product convention covers k = 0 and the empty-matrix convention covers n = 0, both included in their respective natural domains.",
+      "scope_and_credit": "The zero-size determinant convention is explicit in the frozen assumptions and agrees with the offset and initial value in OEIS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size-zero case is included and the shift-zero case is equality of the same term. Positive sizes and nonzero shifts are also included.",
+      "clause": "universal-shift",
+      "conclusion": "wishpool_target_prop states the positive equality of the shifted determinant and the unshifted value for every n and z.",
+      "definitions": "The left side is Matrix.det of the one-based entries with the common shift. The right side is the determinant at zero shift.",
+      "dependencies": "The target uses Mathlib’s determinant and binomial definitions. The separate solution invokes the pinned TrureTuring theorem of the negation.",
+      "hypotheses": "There are no further premises on the natural size or complex shift. The generalized binomial polynomial is defined for every allowed entry.",
+      "nonvacuity": "For example the universal statement includes n = 1 and z = 1, the instance used by the fixed TrureTuring refutation.",
+      "quantifiers": "The README universally quantifies n over nonnegative integers and z over all complex numbers. Lean uses the same two universal binders.",
+      "scope_and_credit": "Peter Bala proposed the equality in the dated OEIS FORMULA block. TrureTuring is credited separately for refuting the complete claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b4b4ad0ca3cb50875477a082def8954253c8c552550956b6c455f31aa2bf730",
+  "repository": "lean4human/L4H-20261210-094222-BC89-oeis-a086205-bala-complex-shift-determinant",
+  "reviewer_operation": "site-review-W985lIjm07CorDheYD8iKrxXm-C9IzDtP4CBBVqTsXM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README specifies the unshifted sequence, the positive universal equality, one-based indices, the generalized binomial and both empty conventions. OEIS A086205 gives offset zero, the matrix definition and the dated arbitrary-complex-shift conjecture. The exact clause excerpts and Lean fragments cover all these mathematical obligations. The later TrureTuring refutation applies to this same universal proposition. The tableau count mentioned elsewhere in the entry is a separate question.",
+  "source_digest": "ed3d78fec27f6893ad065d3f1651035000dcf62959737c32dcacb43d9f73f9d2",
+  "target_id": "proposition"
+}
