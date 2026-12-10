@@ -24,6 +24,30 @@
           "value": "这个猜想检验定义 A086205 的整数行列式在所有二项式系数的上参数作同一复数平移时是否保持不变。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty determinant at zero size is one for every shift. The assumption for a zero lower binomial argument fixes its value at one by the empty product convention.",
+        "correspondence": {
+          "conclusion": "The fixed positive proposition equates the shifted determinant to a(n), represented by the unshifted determinant over the complex numbers.",
+          "correspondence": "The README and the Lean target use the same matrix, domains, indexing and equality. Both translation formula lists match the frozen manuscript and the archived KaTeX results.",
+          "definitions": "The unshifted sequence value is the determinant at zero. Matrix.of uses one-based indices via Fin n, and Ring.choose implements the complex binomial with natural lower argument.",
+          "hypotheses": "The natural size and complex shift are unrestricted in their types. The row and column bounds are encoded in the index type and the shift is common to the entire matrix.",
+          "reviewer": "site-review-W985lIjm07CorDheYD8iKrxXm-C9IzDtP4CBBVqTsXM",
+          "scope": "The target covers Bala’s complete 2023 complex-shift conjecture. The tableau-count conjecture in Meeussen’s 2017 COMMENTS entry is a separate question.",
+          "source_statement": "The frozen README identifies A086205 and states Bala’s universal complex-shift invariance conjecture, as in the dated OEIS FORMULA block."
+        },
+        "dependencies": "Target.lean imports Mathlib for Matrix.det, Fin, the complex field and Ring.choose. The fixed TrureTuring result is a dependency of the separate Solution.lean.",
+        "domains": "Natural n includes zero. The common shift and upper binomial argument are complex. The lower binomial argument is natural and is at least one for actual matrix entries.",
+        "evidence": {
+          "audit_sha256": "b99447f2da0718e891bf0fac953266c978150b8e4183912c31e10d048d57b71d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b4b4ad0ca3cb50875477a082def8954253c8c552550956b6c455f31aa2bf730"
+        },
+        "nonvacuity": "The size and shift domains contain n = 1 and z = 1, the instance recorded in the upstream refutation. The determinant has a single entry at that size.",
+        "preparer": "site-publication-0199697d0ed01b2e141c9e1f95bc3ae7417feb0b",
+        "reviewer": "site-review-W985lIjm07CorDheYD8iKrxXm-C9IzDtP4CBBVqTsXM",
+        "source_sha256": "ed3d78fec27f6893ad065d3f1651035000dcf62959737c32dcacb43d9f73f9d2",
+        "target_digest": "85c8a36c05269d5b8099de62de6af571741411d21e7c2f60aed12c259d7688d3"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "0199697d0ed01b2e141c9e1f95bc3ae7417feb0b",
         "sha256": "ed3d78fec27f6893ad065d3f1651035000dcf62959737c32dcacb43d9f73f9d2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "85c8a36c05269d5b8099de62de6af571741411d21e7c2f60aed12c259d7688d3"
     }
   }
