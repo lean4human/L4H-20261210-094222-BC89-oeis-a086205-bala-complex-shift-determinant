@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094222-BC89-oeis-a086205-bala-complex-shift-determinant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the OEIS A086205 sequence for nonnegative integers by\n\n$$\na(n)=\\det\\!\\left[\\binom{i^2}{j}\\right]_{1\\le i,j\\le n}.\n$$\n\nBala’s conjecture asserts that a common complex shift of the upper binomial arguments leaves the determinant unchanged. Precisely,\n\n$$\n\\forall n\\in\\mathbb{Z}_{\\ge 0}\\ \\forall z\\in\\mathbb{C},\\qquad\n\\det\\!\\left[\\binom{i^2+z}{j}\\right]_{1\\le i,j\\le n}=a(n).\n$$",
+          "title": "Bala’s complex-shift determinant conjecture for OEIS A086205",
+          "value": "The conjecture asks whether the integer determinant defining A086205 is invariant when every upper binomial argument is translated by the same complex number."
+        },
+        "zh": {
+          "statement": "对每个非负整数，按下式定义 OEIS A086205 数列。\n\n$$\na(n)=\\det\\!\\left[\\binom{i^2}{j}\\right]_{1\\le i,j\\le n}.\n$$\n\nBala 猜想，对二项式系数的所有上参数加上同一个复数，行列式的值保持不变。\n\n$$\n\\forall n\\in\\mathbb{Z}_{\\ge 0}\\ \\forall z\\in\\mathbb{C},\\qquad\n\\det\\!\\left[\\binom{i^2+z}{j}\\right]_{1\\le i,j\\le n}=a(n).\n$$",
+          "title": "Bala 的 OEIS A086205 行列式复数平移猜想",
+          "value": "这个猜想检验定义 A086205 的整数行列式在所有二项式系数的上参数作同一复数平移时是否保持不变。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "FORMULA, last line of the block “From Peter Bala, Feb 19 2023”, beginning “Conjecture: a(n) = the determinant”. OFFSET gives 0,3. The second PARI line under PROG specifies the unshifted determinant and the one-based indices.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture in the February 19, 2023 contribution. At TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4, D5.S0.Certificates.BalaComplexShiftDeterminantRefutation.result refutes it by evaluating the two determinants at n = 1 and z = 1.",
+        "revision": "0199697d0ed01b2e141c9e1f95bc3ae7417feb0b",
+        "sha256": "ed3d78fec27f6893ad065d3f1651035000dcf62959737c32dcacb43d9f73f9d2"
+      },
+      "state": "preparing",
+      "target_digest": "85c8a36c05269d5b8099de62de6af571741411d21e7c2f60aed12c259d7688d3"
+    }
+  }
 }
